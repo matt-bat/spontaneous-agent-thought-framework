@@ -1,3 +1,55 @@
+# Spontaneous Agent Thought Framework
+
+**Research prototype · Milestone 2 · Python 3.12 · Standard library only · [Unlicense](LICENSE)**
+
+Can an agent find a useful connection between two memories that look unrelated? This project explores that question with a 3D memory graph, probabilistic traversal and a separate evaluation step.
+
+## Project update — the first runnable prototype
+
+If you’ve been following since the original writeup, you can now run the first experiment yourself. Start with a kiln cooling down between batches. Follow a connection to a software build system recovering from an outage. What do they have in common?
+
+> Could the kiln cooldown rule help stagger build retries?
+
+The demo walks the graph and records two short observations. The link and the question are **scripted** so you can check exactly how the traversal works. Run the blocked example and the same starting point leads to no question at all. That gives us a repeatable way to test which memories contribute to a result.
+
+### Try it locally
+
+From the repository root with Python 3.12, run these commands. No API key or package installation is required.
+
+~~~sh
+python -B local_demo.py
+python -B demo.py
+python -B -m unittest -v
+~~~
+
+The first command uses a temporary directory and prints the journal before removing it. The second compares the open and blocked paths. The third runs the 23 tests in this milestone.
+
+| What works today | Where to look |
+|---|---|
+| Nested memories, cross-topic links, scoped exclusions and weighted waves | [Traversal engine](thought_layer.py) |
+| JSON snapshots and automatic 3D positioning | [Memory and layout](memory.py) |
+| One or two probabilistic starting points and a provider-independent evaluation interface | [Cognition](cognition.py) |
+| Local SQLite journal and readable JSONL export | [Journal](journal.py) |
+
+Use synthetic data for now. Source snapshots include excluded records. Local files have no built-in encryption or automatic retention policy. The prototype runs on demand and cannot call tools or initiate background work.
+
+### What comes next
+
+1. **Evaluate live models under explicit limits.** Add per-run deadlines, token and daily spending limits, then connect an opt-in evaluator. Test malformed replies, unavailable providers and cancellation before using private data.
+2. **Measure novelty.** Compare proposals with source memories and prior suggestions. Test whether paraphrases are rejected and genuinely useful connections survive.
+3. **Schedule bounded idle runs.** Add opt-in scheduling, cooldowns, pause and restart recovery. Keep proposals advisory and give the host control over delivery.
+4. **Test portability.** Connect a second host, then build a companion MCP server and an optional inline gateway. Compare the 3D wave with simpler walks at equal cost before recommending a default.
+
+**Want to help?** Share a pair of unrelated topics and the overlooked detail that connects them in [Discussions](https://github.com/matt-bat/spontaneous-agent-thought-framework/discussions). A counterexample where the analogy breaks down is especially useful for evaluating false positives. Please use fictional or public examples.
+
+[Prototype guide](docs/Prototype.md) · [Architecture and experiments](docs/Thought-Layer-Plan.md) · [Report a reproducible issue](https://github.com/matt-bat/spontaneous-agent-thought-framework/issues)
+
+---
+
+## Original proposal
+
+The original essay below is preserved as written. Its authorship statement and testing status refer to the essay at publication. The prototype and project update were developed with AI assistance.
+
 ## Evolving Agents into Spontaneous Self-Thinkers
 
 At this time, LLM-powered agents are almost exclusively reactive. The following writeup presents a conceptual framework of hypothesized methodologies that will theoretically enable agents to generate novel, coherent thoughts. The proposed method requires a highly dense, nested data structure with probabilistic traversal across interconnected, layer-agnostic memories/artifacts. The following overall steps outline the spontaneous thought generation process proposed below:
