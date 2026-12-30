@@ -1,0 +1,10 @@
+{"case": 7, "reason": "unsupported_revision", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 2, "tokens": 451}
+{"case": 4, "reason": "unsupported_revision", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 457}
+{"case": 9, "reason": "unsupported_relationship", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 2, "tokens": 306}
+{"case": 3, "reason": "duplicate", "error": null, "arms": {"A": "Could offices reduce setup time by transferring a technique from bakeries?", "B": null, "C": null, "D": null}, "calls": 4, "tokens": 513}
+{"case": 5, "reason": null, "error": null, "arms": {"A": null, "B": null, "C": null, "D": "Could Nurseries apply the approach from Networks by Isolate plants to reduce Disease spread reduced?"}, "calls": 3, "tokens": 480}
+{"case": 1, "reason": "unsupported_revision", "error": null, "arms": {"A": "Could restaurants' reservation system be improved by simulating campgrounds' site capacity?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 482}
+{"case": 2, "reason": null, "error": null, "arms": {"A": null, "B": null, "C": null, "D": "Could Workshops apply the approach from Crews by vehicle rotation to reduce drill wear unevenness?"}, "calls": 4, "tokens": 509}
+{"case": 0, "reason": null, "error": null, "arms": {"A": null, "B": null, "C": null, "D": "Could Passengers apply the approach from Theaters by staggered passenger arrivals to reduce station crowding reduced?"}, "calls": 3, "tokens": 495}
+{"case": 8, "reason": "unsupported_relationship", "error": null, "arms": {"A": "Could markets reserve supplies for emergencies and choirs rehearse songs before concerts?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 301}
+{"case": 6, "reason": "unsupported_revision", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 463}

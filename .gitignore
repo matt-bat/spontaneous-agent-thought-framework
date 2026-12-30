@@ -5,3 +5,9 @@ __pycache__/
 .env.*
 *.sqlite3*
 notes.jsonl
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.activity
+*.service-lock*

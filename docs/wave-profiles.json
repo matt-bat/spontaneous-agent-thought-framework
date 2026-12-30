@@ -1,0 +1,17 @@
+{
+  "spatial": {
+    "steps": 16,
+    "strength": 8,
+    "overlap": 0
+  },
+  "structural": {
+    "steps": 0,
+    "strength": 0,
+    "overlap": 20
+  },
+  "hybrid": {
+    "steps": 16,
+    "strength": 8,
+    "overlap": 20
+  }
+}

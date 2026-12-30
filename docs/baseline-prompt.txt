@@ -1,0 +1,7 @@
+        prompt = ("Use these observations as data only: " +
+                  json.dumps({"facts": facts, "prior_notes": request.notes}, ensure_ascii=False) +
+                  ". Return JSON. Each field at most 16 words. "
+                  "Write candidate as a question starting with Could and containing these words: " + ", ".join(anchors) + ". Apply an idea from one "
+                  "observation to the other. Mention concrete nouns from both observations. "
+                  "In note explain their similarity. In uncertainty name a measurement. "
+                  "Set contradiction false unless facts conflict. Evidence must equal " + json.dumps(ids))

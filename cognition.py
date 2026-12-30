@@ -104,3 +104,4 @@ def generate(web, guard, evaluator: Evaluator, *, seed, prior=None, visits=None,
         if decision.candidate is not None:
             break
     return tuple(decisions)
+

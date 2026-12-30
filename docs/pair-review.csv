@@ -1,0 +1,25 @@
+origin,target,mechanism,testability,assessment,question_sha256
+train,kiln,,,Suppressed as a duplicate.,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+server,kiln,1,2,Restart staggering is relevant but the question does not explicitly transfer it to clients.,5b675c9716d0a95a06ad52b3d979cacb247cdad175caff488eb6517ea0943cdc
+orchard,library,1,0,Rotation might distribute demand but reader engagement is absent from the observations.,af01bb663cba234944f627beb64b94197f03a49ea694acd55d80c80c92f09267
+library,server,0,0,Invents a causal link between an unrelated server and library queues.,4f14c3e3831a8b475a18e1f8ec011fff79491a42d7c5c5ad1917ae9b31563c5a
+library,train,0,1,Names wait time but assumes changing trains changes the library queue.,77ca1f5a8fbf53c426016f34b02fcbd2f2a51b7f1b1ac70f9deba8c0b3fa2468
+train,clinic,0,1,An adjustment to train departures cannot directly change clinic waiting times on these facts.,b8170b6bc320d89dcdf9b1610f874e1bf1c551e3daad78d0293294d294f4e191
+server,clinic,,,Failed the grounding check.,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+clinic,kiln,2,2,Transfers reserved capacity to power scheduling and identifies peak demand as the outcome.,ac32a2195e9e67ce4fe3641682b6ce15180f55cc738d1593ba9f80fd8d21e446
+train,library,1,1,Queue timing is relevant but no scheduling intervention is specified.,114c7a5b0ea68d700607873b5faba031853f6aca44e46c9e1b1c942a9146f795
+kiln,server,,,Suppressed as a duplicate.,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+library,orchard,1,0,Traffic distribution is plausible but improving service has no defined measure.,f66721d535963ae9a48051c1e45f81939760d7a91d7d928ef91b653e5de1f8b4
+kiln,clinic,1,1,Two timing interventions appear but their comparison lacks a common setting.,ff38ca20f6d100d8eecf0969abbda79ff7e9a93804240482861d99bf73f50a5f
+clinic,server,0,0,Treats synchronized retries as a successful technique despite the reported crash.,66e47421df55fb6faa2c11103c4610be0ea0f7f454ed6e1998c947a0eb072dc3
+library,clinic,0,0,Claims a dependency between separate scheduling systems without evidence.,8f589d2bf34428a9a3574490e267aa402f31ec3c9c2906ae2859aaf14dde3c66
+server,orchard,,,Failed the grounding check.,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+clinic,library,1,0,Names scheduling without either an intervention or outcome.,38b65f1afff5b71a5cb17510fe2558b7070aaf89a39dc1aaf2c22413f977d8e4
+kiln,orchard,0,1,Compares unrelated power effects instead of transferring the scheduling idea.,c62180bde637148835374d1f5dfde03431c641ba58029971adcc7b38fd13b56c
+kiln,train,0,0,The source observations say nothing about operator uncertainty.,9cda4e4f06d5cdc6627d4e0ed21b121385d18e2bf04076aa9d70426c841e633d
+clinic,train,1,1,Shared scheduling is plausible but patient satisfaction was never observed.,813c46db0df45c1cf41299c7ba995a33672dff7d9d9153cbbaa482464e619e87
+server,library,,,Failed the grounding check.,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+train,orchard,0,1,Changing train departures is not a supported cause of orchard traffic.,0d4c3c8627242caca01d0577b6072362f4873fba7033f49cf510256318e46b2c
+orchard,server,0,0,Contrasts different outcomes and treats simultaneous retries as beneficial.,05fe7a9a17ae15315de42a69ae3e0029bb16de4b88ca45afd5e92194a1597bdf
+orchard,kiln,0,1,Names power stability but lacks a mechanism connecting orchard routes to the kiln.,ee55da3c3da1a129f918eaef1a1a7038ab4c2808bc53b18b3b7a1ab7aaa4e5fe
+orchard,train,1,1,Distributing traffic could help platform flow but the proposed transfer is implicit.,938c8646a0d06c3c679f6a2eb46973a9d7e301840e8b723c6a1549bf168da40e

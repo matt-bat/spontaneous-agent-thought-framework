@@ -1,0 +1,10 @@
+{"case": 7, "error": null, "arms": {"A": "Could students' bus behavior be influenced by hotels' staggered checkout times?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 561}
+{"case": 4, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 573}
+{"case": 9, "error": null, "arms": {"A": "Could the mechanism of rotating crews affect the outcome of decorating cakes with cherries?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 306}
+{"case": 3, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 533}
+{"case": 5, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 541}
+{"case": 1, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 2, "tokens": 546}
+{"case": 2, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 539}
+{"case": 0, "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 579}
+{"case": 8, "error": null, "arms": {"A": "Could hospitals reserve beds for unexpected patients and artists paint sunsets using orange pigments?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 303}
+{"case": 6, "error": null, "arms": {"A": "Could shops' queue length affect banks' queue length?", "B": null, "C": null, "D": null}, "calls": 4, "tokens": 565}

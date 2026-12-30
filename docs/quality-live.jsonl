@@ -1,0 +1,16 @@
+{"case": 15, "arms": {"A": "Could factories reduce setup costs by transferring a technique from gardens?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 287}
+{"case": 13, "arms": {"A": "Could trains stagger departures to avoid crowding, just as potters choose blue glaze for decorative bowls?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 330}
+{"case": 10, "arms": {"A": "Could Factories reduce setup costs by transferring orders to Kitchens?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 568}
+{"case": 9, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 607}
+{"case": 12, "arms": {"A": "Could libraries display maps of historic rivers as a technique to mimic orchards' harvest route rotation to distribute wear?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 330}
+{"case": 4, "arms": {"A": "Could networks prevent water pump failures?", "B": null, "C": null, "D": "Could applying network backup links to water pumps reduce water pump failures?"}, "calls": 4, "tokens": 561}
+{"case": 7, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 577}
+{"case": 6, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 540}
+{"case": 2, "arms": {"A": "Could farmers' rotation of grazing areas lead to similar tool wear patterns as factory workers' repeated use of the same tools?", "B": "Could farmers' rotation of grazing areas lead to similar tool wear patterns as factory workers' repeated use of the same tools?", "C": null, "D": null}, "calls": 4, "tokens": 669}
+{"case": 11, "arms": {"A": "Could schools lose internet access due to a single router failure if hospitals use backup generators to maintain power?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 577}
+{"case": 1, "arms": {"A": "Could the mechanism of airport gate capacity reservation apply to hospital bed allocation?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 574}
+{"case": 14, "arms": {"A": "Could the mechanism of storing reserves for emergencies also be applied to recording the color of distant stars?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 318}
+{"case": 3, "arms": {"A": "Could laboratory technicians' setup time be reduced by using a similar batch processing technique as printers?", "B": "Could laboratory technicians' setup time be reduced by using a similar batch processing technique as printers?", "C": null, "D": null}, "calls": 3, "tokens": 590}
+{"case": 0, "arms": {"A": null, "B": null, "C": null, "D": "Could applying [staggered oven start times] to [all warehouse chargers starting together] reduce [overloading the grid]?"}, "calls": 4, "tokens": 642}
+{"case": 5, "arms": {"A": null, "B": null, "C": null, "D": "Could applying fire crews' isolation techniques to computer failures reduce computer failures?"}, "calls": 3, "tokens": 538}
+{"case": 8, "error": null, "arms": {"A": "Could clinics' urgency lead to hotels turning away guests?", "B": null, "C": null, "D": null}, "calls": 3, "tokens": 542}

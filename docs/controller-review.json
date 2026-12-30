@@ -1,0 +1,21 @@
+{
+"server kiln":[2,2],
+"orchard library":[1,0],
+"library server":[0,0],
+"library train":[0,0],
+"train clinic":[0,0],
+"clinic kiln":[2,2],
+"train library":[2,1],
+"library orchard":[1,1],
+"kiln clinic":[1,0],
+"clinic server":[1,0],
+"library clinic":[0,0],
+"clinic library":[2,0],
+"kiln orchard":[1,0],
+"kiln train":[0,0],
+"clinic train":[1,1],
+"train orchard":[0,0],
+"orchard server":[1,0],
+"orchard kiln":[0,0],
+"orchard train":[1,1]
+}

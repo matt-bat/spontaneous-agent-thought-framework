@@ -1,0 +1,183 @@
+{
+  "choices": {
+    "f00": {
+      "legacy": "f13",
+      "semantic": "f31",
+      "cross": "f31",
+      "nearest": "f31",
+      "uniform": "f14"
+    },
+    "f08": {
+      "legacy": "f19",
+      "semantic": "f07",
+      "cross": "f00",
+      "nearest": "f07",
+      "uniform": "f19"
+    },
+    "f06": {
+      "legacy": "f10",
+      "semantic": "f07",
+      "cross": "f07",
+      "nearest": "f07",
+      "uniform": "f10"
+    },
+    "f03": {
+      "legacy": "f15",
+      "semantic": "f09",
+      "cross": "f16",
+      "nearest": "f09",
+      "uniform": "f15"
+    },
+    "f01": {
+      "legacy": "f12",
+      "semantic": "f12",
+      "cross": "f17",
+      "nearest": "f12",
+      "uniform": "f12"
+    },
+    "f02": {
+      "legacy": "f09",
+      "semantic": "f05",
+      "cross": "f05",
+      "nearest": "f05",
+      "uniform": "f09"
+    }
+  },
+  "pairs": [
+    {
+      "origin": "f06",
+      "target": "f07",
+      "matched": true,
+      "accepted": true,
+      "question": "Could the farm's leftover stalks be repurposed into the bakery's pudding?",
+      "reported": 299,
+      "reserved": 3584
+    },
+    {
+      "origin": "f06",
+      "target": "f10",
+      "matched": true,
+      "accepted": true,
+      "question": "Could a university repurpose discarded desks like a farm turns stalks into compost?",
+      "reported": 291,
+      "reserved": 3584
+    },
+    {
+      "origin": "f02",
+      "target": "f09",
+      "matched": false,
+      "accepted": false,
+      "reason": "grounding",
+      "reported": 227,
+      "reserved": 2048
+    },
+    {
+      "origin": "f08",
+      "target": "f19",
+      "matched": true,
+      "accepted": true,
+      "question": "Could a university's grading process be as thorough as a bakery's quality check?",
+      "reported": 298,
+      "reserved": 3584
+    },
+    {
+      "origin": "f00",
+      "target": "f31",
+      "matched": true,
+      "accepted": false,
+      "reason": "grounding",
+      "reported": 241,
+      "reserved": 2048
+    },
+    {
+      "origin": "f00",
+      "target": "f14",
+      "matched": false,
+      "accepted": true,
+      "question": "Could a bakery's cost-cutting strategy be applied to a university's meal subsidy?",
+      "reported": 298,
+      "reserved": 3584
+    },
+    {
+      "origin": "f01",
+      "target": "f17",
+      "matched": true,
+      "accepted": true,
+      "question": "Could the university's overflow hall be analogous to a farm's water diversion channel?",
+      "reported": 299,
+      "reserved": 3584
+    },
+    {
+      "origin": "f08",
+      "target": "f00",
+      "matched": false,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 298,
+      "reserved": 3584
+    },
+    {
+      "origin": "f00",
+      "target": "f13",
+      "matched": true,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 286,
+      "reserved": 3584
+    },
+    {
+      "origin": "f03",
+      "target": "f09",
+      "matched": true,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 297,
+      "reserved": 3584
+    },
+    {
+      "origin": "f02",
+      "target": "f05",
+      "matched": true,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 317,
+      "reserved": 3584
+    },
+    {
+      "origin": "f03",
+      "target": "f15",
+      "matched": false,
+      "accepted": true,
+      "question": "Could a hotel use past occupancy data to predict staffing needs, then discount winter stays to attract off-peak guests?",
+      "reported": 309,
+      "reserved": 3584
+    },
+    {
+      "origin": "f01",
+      "target": "f12",
+      "matched": true,
+      "accepted": true,
+      "question": "Could the university's overflow hall be modeled after a hotel's second reception desk when the main room fills?",
+      "reported": 314,
+      "reserved": 3584
+    },
+    {
+      "origin": "f08",
+      "target": "f07",
+      "matched": false,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 297,
+      "reserved": 3584
+    },
+    {
+      "origin": "f03",
+      "target": "f16",
+      "matched": true,
+      "accepted": false,
+      "reason": "duplicate",
+      "reported": 295,
+      "reserved": 3584
+    }
+  ]
+}

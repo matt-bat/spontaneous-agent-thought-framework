@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Memory atlas · Spontaneous thought</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--line:#28313d;--muted:#a2afc0;--mint:#83ecd4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Segoe UI',sans-serif;background:var(--bg);color:#edf3fa}
+header,nav,.row,.bar,.controls{display:flex;align-items:center;gap:10px}header{padding:18px 3vw;border-bottom:1px solid var(--line);justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:20px;font-weight:600;letter-spacing:-.5px}h2{font-size:26px;letter-spacing:-.6px;line-height:1.25;margin:9px 0}
+small,.tag{font:11px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted)}
+.logo{color:var(--mint);height:32px}button,select,input{font:inherit;color:inherit;background:#151e2a;border:1px solid #344153;border-radius:8px;padding:9px 13px}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #fabb72;outline-offset:2px}
+nav button{background:none;border-color:transparent;color:var(--muted)}nav .on{color:var(--mint);border-color:#31494e;background:#152a30}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:calc(100dvh - 80px)}
+section{display:flex;flex-direction:column;min-width:0}aside{border-left:1px solid var(--line);background:#101721;padding:24px;overflow-wrap:anywhere}
+.stage{position:relative;flex:1;min-height:510px;background:radial-gradient(ellipse,#142134 0%,#0a101a 72%);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.legend,.controls,.caption{position:absolute;left:22px}.legend{top:18px;pointer-events:none}.controls{bottom:18px;gap:6px}.controls button{min-width:41px}
+.caption{bottom:28px;left:auto;right:22px;font-size:13px;color:var(--muted);pointer-events:none}
+.bar{justify-content:space-between;padding:16px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.primary{color:#062c27;background:var(--mint);font-weight:650;border-color:transparent}
+select{width:100%;text-overflow:ellipsis}aside p{color:#bac6d5;margin-bottom:16px}
+hr{border:0;border-top:1px solid var(--line);margin:21px 0}
+#links{max-height:255px;overflow:auto}#links button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;margin-top:7px;background:#151f2c}
+#links span:last-child{color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+#trail{color:#c5d2e2;font-size:14px;max-width:60%;overflow-wrap:anywhere}#detail{font-size:14px}
+#metric{display:flex;justify-content:space-between;gap:8px;margin:16px 0}#metric strong{display:block;font:21px Consolas,monospace}
+#trials{padding:16px;border-bottom:1px solid var(--line);background:#101721}#trials .row{flex-wrap:wrap}#trials select{flex:1;min-width:150px}
+#outcome{margin-top:12px;font-size:15px;color:#e3ebf6}#status{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.stage{min-height:60dvh}.caption{display:none}header{flex-wrap:wrap}.bar{padding:12px}.legend{left:14px}.controls{left:14px}nav button{padding:7px 10px}#trail{max-width:55%}}
+</style>
+<header><div class="row"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="18" r="4" fill="currentColor"/><ellipse cx="18" cy="18" rx="16" ry="7" transform="rotate(40 18 18)"/><ellipse cx="18" cy="18" rx="16" ry="7" transform="rotate(-40 18 18)"/></svg><h1>Memory atlas</h1></div>
+<nav><button id="explore" class="on">Explore</button><button id="compare">Benchmark</button></nav></header>
+<main><section>
+<div id="trials" hidden><div class="row"><select id="prompt" aria-label="Evaluation prompt"><option value="paired">Paired sweep</option><option value="pilot">Experimental prompt</option><option value="baseline">Original prompt</option></select><select id="variant" aria-label="Traversal method"><option value="wave">3D wave</option><option value="weighted">Weighted walk</option><option value="uniform">Uniform walk</option></select><select id="case" aria-label="Trial"></select></div><p id="outcome" aria-live="polite"></p></div>
+<div class="stage"><canvas tabindex="0" aria-label="Rotatable memory graph. Arrow keys rotate, plus and minus zoom. Use the node list for keyboard selection."></canvas>
+<div class="legend"><div class="tag" id="dataset"></div><div id="counts"></div></div>
+<div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="labels" aria-pressed="false">Labels</button></div>
+<div class="caption">Drag to orbit · Scroll to zoom</div></div>
+<div class="bar"><span id="trail" aria-live="polite"></span><button class="primary" id="step">Send pulse →</button></div>
+</section>
+<aside><label for="pick" class="tag">Selected memory</label><select id="pick"></select><hr>
+<small id="status"></small><h2 id="title"></h2><p id="detail"></p><div id="metric"></div>
+<hr><p id="review"></p><div class="tag" id="linktitle">Next focus · probability</div><div id="links"></div>
+<p id="hint" style="margin-top:18px;font-size:13px"></p></aside></main>
+<script type="application/json" id="data">__MEMORY_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const cv=document.querySelector("canvas"), ctx=cv.getContext("2d"), colors=["#73efcc","#88aaff","#f2ad6e","#d19aff","#ef849b","#93d9ff"];
+let pulse=null,graph,byId,selected,angle=0,tilt=-.18,zoom=1,labels=false,drag,path=[],trial=null,view=[],focusPoint=[0,0,0],radius=1;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function option(el,label,value){el.add(new Option(label,value))}
+function metric(label,value){
+ const box=document.createElement("div"),cap=document.createElement("small"),num=document.createElement("strong");
+ cap.textContent=label;num.textContent=value;box.append(cap,num);$("metric").append(box)
+}
+function load(g){
+ pulse=null;graph=g;byId=new Map(g.nodes.map(n=>[n.id,n]));const roots=g.nodes.filter(n=>!n.depth);
+ const palette=new Map(roots.map((n,i)=>[n.id,colors[i%colors.length]]));
+ $("pick").replaceChildren();for(const n of g.nodes){n.color=palette.get(n.root);option($("pick"),n.name+" · "+n.id,n.id)}
+ $("counts").textContent=g.nodes.length+" memories  /  "+g.edges.length+" links";
+ $("dataset").textContent=trial?"Synthetic pilot":data.name;
+ focusPoint=[0,1,2].map(i=>g.nodes.reduce((s,n)=>s+n.xyz[i]/g.nodes.length,0));
+ radius=Math.max(.001,...g.nodes.map(n=>Math.hypot(...n.xyz.map((v,i)=>v-focusPoint[i]))));
+ reset();selectNode(trial?trial.start:g.nodes[0].id)
+}
+function selectNode(id,keep=false){
+ selected=byId.get(id);if(!keep){path=[];pulse=null;}path.push(id);if(path.length>6)path.shift();
+ $("pick").value=id;$("title").textContent=selected.name;
+ $("detail").textContent=selected.text||(selected.parent?"Part of "+byId.get(selected.parent).name:"No text included in this export.");
+ $("status").textContent=selected.depth?"Layer "+selected.depth+" / "+byId.get(selected.root).name:"Root memory";
+ $("status").style.color=selected.color;$("metric").replaceChildren();
+ let weights=selected.weights.slice().sort((a,b)=>b[1]-a[1]);
+ $("review").textContent=trial?.review?("Assistant review · "+(trial.accepted?("Mechanism "+trial.review.mechanism+"/2 · Testability "+trial.review.testability+"/2. "):"")+trial.review.assessment):"";
+ $("links").replaceChildren();$("step").disabled=!weights.length||!!trial;
+ $("trail").textContent=path.map(k=>byId.get(k).name).join("  →  ");
+ if(trial){
+ const mode=$("variant").value;
+ if($("prompt").value==="paired"){
+ const m=data.paired.metrics[mode];
+ metric("Pass rate",(m.expected_acceptance*100).toFixed(1)+"%");metric("Draws",600);metric("Pairs",24);
+ }else{
+ const m=data[$("prompt").value].summary[mode];
+ metric("Accepted",m.accepted+"/"+m.runs);metric("Errors",m.errors);metric("Median",m.median_seconds.toFixed(1)+"s");}
+ $("linktitle").textContent="Recorded traversal";
+ weights=trial.facts.map((k,i)=>[k,i?"Target":"Origin"]);
+ $("trail").textContent=trial.facts.map(k=>byId.get(k).name).join(" → ");
+ $("hint").textContent=$("prompt").value==="paired" ? "Each ordered pair uses one cached Ollama response. Pass rate is probability-weighted, not a usefulness score. A star marks a trial where methods differ." : "Acceptance measures automated checks. It does not establish whether a question is useful. The graph shows the sampled pair.";
+ }else{
+ metric("Recall",Math.round(selected.recall*100)+"%");metric("Eligible",weights.length);metric("Depth",selected.depth);
+ $("linktitle").textContent="Next focus · probability";
+ $("hint").textContent="Each pulse starts a fresh one-step draw from the selected memory. Rings indicate root topics. Dashed lines show containment.";
+ }
+ for(const [k,p] of weights){const b=document.createElement("button"),a=document.createElement("span"),v=document.createElement("span");
+ a.textContent=byId.get(k).name;v.textContent=trial?p:(p*100).toFixed(1)+"%";b.append(a,v);b.onclick=()=>selectNode(k);$("links").append(b)}
+ if(!weights.length)$("links").textContent="No reachable links";
+ draw()
+}
+function reset(){angle=trial?-.7:0;tilt=trial?.32:-.18;zoom=1;draw()}
+function draw(){
+ if(!graph)return;
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ ctx.fillStyle="#6688a52a";for(let i=16;i<w;i+=28)for(let j=16;j<h;j+=28)ctx.fillRect(i,j,1.2,1.2);
+ const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const scale=Math.min(w*.41,h*.405)*zoom;
+ view=graph.nodes.map(n=>{
+ let [a,b,c]=n.xyz.map((x,i)=>(x-focusPoint[i])/radius);
+ let x=a*ca-c*sa,z=c*ca+a*sa,y=b*ct-z*st;z=b*st+z*ct;
+ const f=3.4/(3.4-z);
+ return {n,x:w/2+x*scale*f,y:h/2+y*scale*f,z,r:(n.depth?4.5:10)*f*(.75+.38*n.recall)}});
+ view.sort((a,b)=>a.z-b.z);
+ const pts=new Map(view.map(p=>[p.n.id,p]));
+ const eligible=new Set(selected?.weights.map(([k])=>k));
+ const hot=trial?trial.facts:path.slice(-2);
+ function edge(a,b,dash=false){
+ const u=pts.get(a),v=pts.get(b);if(!u||!v)return;
+ const chosen=hot.length===2&&hot.includes(a)&&hot.includes(b);
+ const lit=!trial&&((selected?.id===a&&eligible.has(b))||(selected?.id===b&&eligible.has(a)));
+ ctx.lineWidth=chosen?3:lit?1.8:1;ctx.strokeStyle=chosen?"#fff2b0":lit?selected.color+"d0":dash?"#b9c4ec68":"#8db5ef46";
+ ctx.setLineDash(dash?[4,5]:[]);ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(v.x,v.y);ctx.stroke()
+ }
+ for(const [a,b] of graph.edges)edge(a,b);for(const {n} of view)if(n.parent)edge(n.id,n.parent,true);
+ ctx.setLineDash([]);
+ for(const {n,x,y,r} of view){
+ const active=n===selected||trial&&hot.includes(n.id);
+ const grd=ctx.createRadialGradient(x,y,0,x,y,r*4);
+ grd.addColorStop(0,n.color+(active?"88":"45"));grd.addColorStop(1,n.color+"00");ctx.fillStyle=grd;ctx.fillRect(x-4*r,y-4*r,8*r,8*r);
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=n.color;ctx.fill();
+ if(!n.depth||active){ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.strokeStyle=active?"#ffffff":n.color+"75";ctx.lineWidth=active?2:1;ctx.stroke()}
+ }
+ if(pulse){
+  const u=pts.get(pulse.source),v=pts.get(pulse.target),t=Math.min(1,(performance.now()-pulse.start)/650);
+  if(u&&v&&t<1){
+   const x=u.x+(v.x-u.x)*t,y=u.y+(v.y-u.y)*t;
+   ctx.strokeStyle="rgba(131,236,212,"+(1-t)+")";ctx.beginPath();ctx.arc(u.x,u.y,Math.hypot(v.x-u.x,v.y-u.y)*t,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle="#ffffd5";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+   requestAnimationFrame(draw)
+  }else pulse=null
+ }
+ const boxes=[];
+ for(const p of [...view].sort((a,b)=>Number(b.n===selected)-Number(a.n===selected)||a.n.depth-b.n.depth||b.z-a.z)){
+ const {n,x,y,r}=p;if(n.depth&&!labels&&n!==selected&&zoom<1.45)continue;
+ ctx.font=(n.depth?"12px":"600 14px")+" Segoe UI, sans-serif";
+ const label=n.name.slice(0,28),width=ctx.measureText(label).width+14;
+ const candidates=[[x-width/2,y+r+9],[x-width/2,y-r-32],[x+r+9,y-11],[x-r-width-9,y-11]];
+ const location=candidates.find(([l,t])=>l>=3&&t>=2&&l+width<w-3&&t+23<h-2
+   &&!boxes.some(b=>l<b[2]&&l+width>b[0]&&t<b[3]&&t+23>b[1])
+   &&!view.some(v=>v!==p&&v.x+v.r+2>l&&v.x-v.r-2<l+width&&v.y+v.r+2>t&&v.y-v.r-2<t+23));
+ if(!location)continue;
+ const [left,top]=location;
+ boxes.push([left,top,left+width,top+23]);ctx.fillStyle="#0b111ce8";ctx.fillRect(left,top,width,23);
+ ctx.fillStyle=n===selected?n.color:"#e1e9f6";ctx.fillText(label,left+7,top+16)
+ }
+}
+function magnify(delta){zoom=Math.min(5,Math.max(.45,zoom*delta));draw()}
+cv.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+cv.onpointermove=e=>{if(!drag)return;angle=drag[2]+(e.clientX-drag[0])*.008;tilt=drag[3]+(e.clientY-drag[1])*.008;draw()};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{if(!drag)return;const click=Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6;drag=null;
+ if(click){const point=view.slice().reverse().find(p=>Math.hypot(p.x-e.offsetX,p.y-e.offsetY)<Math.max(14,p.r+6));if(point)selectNode(point.n.id)}};
+cv.onkeydown=e=>{switch(e.key){case "ArrowLeft":angle-=.15;break;case "ArrowRight":angle+=.15;break;case "ArrowUp":tilt-=.15;break;case "ArrowDown":tilt+=.15;break;case "+":magnify(1.15);break;case "-":magnify(1/1.15);break;default:return}e.preventDefault();draw()};
+$("step").onclick=()=>{let x=Math.random(),dest=selected.weights.at(-1)[0];for(const [k,p] of selected.weights)if((x-=p)<=0){dest=k;break}
+ if(!reduced)pulse={source:selected.id,target:dest,start:performance.now()};selectNode(dest,true)};
+$("pick").onchange=e=>selectNode(e.target.value);$("minus").onclick=()=>magnify(.8);$("plus").onclick=()=>magnify(1.25);$("reset").onclick=reset;
+$("labels").onclick=e=>{labels=!labels;e.currentTarget.setAttribute("aria-pressed",labels);draw()};
+function showTrial(){
+ const mode=$("variant").value, idx=Number($("case").value||0);
+ if($("prompt").value==="paired"){
+ const c=data.paired.cases[idx];trial={...data.paired.rows[c.choices[mode]],start:c.start};
+ }else trial=data[$("prompt").value].rows.filter(r=>r.mode===mode)[idx];$("outcome").textContent=trial.question||(trial.error?"Error · "+trial.error:"Abstained · "+trial.reason);
+ load(data.benchmarkGraph)
+}
+function toggle(on){
+ $("trials").hidden=!on;$("step").hidden=on;$("explore").classList.toggle("on",!on);$("compare").classList.toggle("on",on);
+ if(on)showTrial();else{trial=null;load(data)}
+}
+$("compare").hidden=!data.pilot;
+if(data.pilot){
+ function options(){
+ $("case").replaceChildren();
+ if($("prompt").value==="paired"){
+ data.paired.cases.forEach((c,i)=>option($("case"),(new Set(Object.values(c.choices)).size>1?"★ ":"")+c.start+" · seed "+c.seed,i))
+ }else data.pilot.rows.filter(r=>r.mode==="wave").forEach((r,i)=>option($("case"),r.start+" · seed "+r.seed,i));
+ }
+ if(!data.paired)$("prompt").querySelector('[value="paired"]').remove();
+ if(!data.baseline)$("prompt").querySelector('[value="baseline"]').remove();
+ $("prompt").hidden=$("prompt").options.length===1;
+ $("prompt").onchange=()=>{options();showTrial()};options();
+ $("compare").onclick=()=>toggle(true);$("variant").onchange=showTrial;$("case").onchange=showTrial
+}
+$("explore").onclick=()=>toggle(false);new ResizeObserver(draw).observe(cv);load(data)
+</script></html>

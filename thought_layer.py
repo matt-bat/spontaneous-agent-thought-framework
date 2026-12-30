@@ -93,6 +93,10 @@ class Web:
         self.sim = {k: (v - low) / (high - low) if high > low else 0.5
                     for k, v in counts.items()}
 
+    def _arrival_scores(self, hits, seed_mode):
+        cutoff = min(h[0] for h in hits.values()) + 2
+        return {key: -hit[0] / 12 for key,hit in hits.items() if seed_mode or hit[0] <= cutoff}
+
     def probabilities(self, path, guard, *, temperature=1.0, seed_mode=False):
         result = self.wave([tuple(path)], guard, temperature=temperature, seed_mode=seed_mode)
         return {dest: value for (_, dest), value in result.items()}
@@ -117,19 +121,19 @@ class Web:
                     hits[dest] = hit
         if not hits:
             return {}
-        cutoff = min(h[0] for h in hits.values()) + 2
+        arrivals = self._arrival_scores(hits, seed_mode)
         scores = {}
         for dest in sorted(hits):
             arrival, negative_confidence, _, pair, path = hits[dest]
             origin = self.nodes[path[-1]]
             visits = Counter(path)
-            if not seed_mode and arrival > cutoff:
+            if dest not in arrivals:
                 continue
             s = self.sim.get(pair, 0.5)
             recall = self.nodes[dest].recall
             target = length(s, (origin.recall + recall) / 2)
             scores[path, dest] = (s + recall - negative_confidence + 1 / (1 + visits[dest])
-                            - target / 11 - arrival / 12 - int(dest in path[-3:]))
+                            - target / 11 + arrivals[dest] - int(dest in path[-3:]))
         peak = max(scores.values())
         weights = {k: exp((v - peak) / temperature) for k, v in scores.items()}
         total = sum(weights.values())
@@ -155,3 +159,5 @@ def replay(web, focus, consider, guard, *, seed=0, cycles=6):
         if candidate:
             return notes, candidate
     return notes, None
+
+

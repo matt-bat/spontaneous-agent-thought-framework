@@ -15,4 +15,4 @@ The demo creates a temporary snapshot, calculates scoped geometry, uses a script
 
 ## Scope
 
-The original plan describes future goals. This build has no model connection, automated scheduling, external tools or MCP integration. Geometry is a deterministic spring approximation without collision constraints. Live publication still requires semantic validation, budget enforcement and transactional policy checks. Local journal export rewrites the complete file on every append. Use small synthetic fixtures.
+The original plan describes future goals. The optional [local worker](Local-Evaluation.md) adds live evaluation and scheduling. The [host service](Host-Integration.md) supports Python, JavaScript and local MCP connections. Geometry is a deterministic spring approximation without collision constraints. Live publication still requires semantic validation, budget enforcement and transactional policy checks. Local journal export rewrites the complete file on every append. Use small synthetic fixtures.

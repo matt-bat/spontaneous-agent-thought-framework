@@ -1,0 +1,9 @@
+{
+  "queue_status": {
+    "field": "state",
+    "related": "retries",
+    "values": {
+      "saturated": "A synthetic queue reached capacity during a retry burst."
+    }
+  }
+}

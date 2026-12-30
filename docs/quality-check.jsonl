@@ -1,0 +1,10 @@
+{"case": 7, "reason": null, "error": null, "arms": {"A": null, "B": null, "C": null, "D": "Could Schools apply Ferries's approach by staggering class dismissals to reduce crowding in hallways?"}, "calls": 3, "tokens": 575}
+{"case": 4, "reason": "unverified_revision", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 4, "tokens": 582}
+{"case": 9, "reason": "unsupported_relationship", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 2, "tokens": 306}
+{"case": 3, "reason": "unverified_revision", "error": null, "arms": {"A": "Could offices reduce setup time by transferring a technique from bakeries?", "B": null, "C": null, "D": null}, "calls": 4, "tokens": 592}
+{"case": 5, "reason": "unverified_revision", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 572}
+{"case": 1, "reason": "unverified_revision", "error": null, "arms": {"A": "Could restaurants' reservation system be improved by simulating campgrounds' site capacity?", "B": null, "C": null, "D": null}, "calls": 4, "tokens": 618}
+{"case": 2, "reason": "duplicate", "error": null, "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 4, "tokens": 609}
+{"case": 0, "reason": "grounding", "error": "Extra data: line 6 column 1 (char 354)", "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 2, "tokens": 549}
+{"case": 8, "reason": "unsupported_relationship", "error": null, "arms": {"A": "Could markets reserve supplies for emergencies and choirs rehearse songs before concerts?", "B": null, "C": null, "D": null}, "calls": 2, "tokens": 301}
+{"case": 6, "reason": "duplicate", "error": "Extra data: line 5 column 3 (char 334)", "arms": {"A": null, "B": null, "C": null, "D": null}, "calls": 3, "tokens": 556}
