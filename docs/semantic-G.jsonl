@@ -1,0 +1,16 @@
+{"case": 4, "question": "How effective is iterative testing in catching layout errors before the entire edition is printed?", "draft": "How effective is iterative testing in catching layout errors before the entire edition is printed?", "calls": 2, "tokens": 226, "seconds": 1.328}
+{"case": 15, "question": null, "reason": "negated_evidence", "draft": null, "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 13, "question": null, "reason": "target_evidence", "draft": "How does the isolation of failed services in banks affect the overall performance and customer satisfaction?", "calls": 2, "tokens": 217, "seconds": 1.375}
+{"case": 1, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 206, "seconds": 1.171}
+{"case": 9, "question": null, "reason": "target_evidence", "draft": "How does the reorder point model affect the frequency of pharmacy restocking?", "calls": 2, "tokens": 228, "seconds": 1.188}
+{"case": 6, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 208, "seconds": 0.984}
+{"case": 0, "question": null, "reason": "target_evidence", "draft": "How does the implementation of a first-come, first-served boarding policy affect the boarding process and gate congestion on a ferry?", "calls": 2, "tokens": 246, "seconds": 1.656}
+{"case": 2, "question": null, "reason": "missing_experiment", "draft": null, "calls": 1, "tokens": 182, "seconds": 1.297}
+{"case": 11, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 235, "seconds": 1.422}
+{"case": 14, "question": null, "reason": "target_evidence", "draft": "How does the rotation of a planet on its axis affect the stability of its climate and weather patterns?", "calls": 2, "tokens": 227, "seconds": 1.375}
+{"case": 12, "question": null, "reason": "missing_experiment", "draft": null, "calls": 1, "tokens": 213, "seconds": 2.141}
+{"case": 10, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 231, "seconds": 1.469}
+{"case": 5, "question": null, "reason": "target_evidence", "draft": "How effective is the checklist method in preventing food preparation errors in catering?", "calls": 2, "tokens": 223, "seconds": 1.219}
+{"case": 7, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 259, "seconds": 1.891}
+{"case": 3, "question": "How can we optimize the wear management of delivery vans to ensure even distribution of wear across the vehicle?", "draft": "How can we optimize the wear management of delivery vans to ensure even distribution of wear across the vehicle?", "calls": 2, "tokens": 232, "seconds": 1.484}
+{"case": 8, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 239, "seconds": 1.36}

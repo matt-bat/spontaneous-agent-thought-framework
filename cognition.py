@@ -93,7 +93,14 @@ def generate(web, guard, evaluator: Evaluator, *, seed, prior=None, visits=None,
             return ()
         request = Request(tuple(Fact(k, web.nodes[k].text) for k in path),
                           tuple(d.note for d in decisions))
-        decision = evaluator.consider(request)
+        bind = getattr(evaluator, "bind_path_check", None)
+        if callable(bind):
+            bind(lambda path=path: all(guard(path[:i]) is True for i in range(1,len(path)+1)))
+        try:
+            decision = evaluator.consider(request)
+        finally:
+            if callable(bind):
+                bind(None)
         validate(decision, path)
         if decision.contradiction or any(guard(path[:i]) is not True
                                          for i in range(1, len(path) + 1)):
@@ -104,4 +111,3 @@ def generate(web, guard, evaluator: Evaluator, *, seed, prior=None, visits=None,
         if decision.candidate is not None:
             break
     return tuple(decisions)
-

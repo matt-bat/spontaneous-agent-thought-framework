@@ -1,0 +1,22 @@
+{"id": 15, "accepted": [], "question": "Would sending reminders to students reduce the number of missed sessions?", "metric": "Number of missed sessions", "calls": 2, "tokens": 208}
+{"id": 12, "accepted": ["A"], "question": "Would [implementing a blockchain-based system] reduce [the need to trace contaminated produce to individual farms]?", "metric": "Number of contaminated produce items traced to individual farms", "calls": 2, "tokens": 235}
+{"id": 21, "accepted": [], "question": "Would [reclaim waste heat] reduce [heating costs]?", "metric": "heating costs", "calls": 1, "tokens": 170}
+{"id": 18, "accepted": ["A"], "question": "Would [publish serial novels in monthly magazines] reduce [measurable target problem]?", "metric": "Number of readers", "calls": 2, "tokens": 212}
+{"id": 17, "accepted": [], "question": "Would implementing a peak hour pricing strategy reduce the number of swimmers at the swimming pool after work?", "metric": "Number of swimmers", "calls": 2, "tokens": 241}
+{"id": 10, "accepted": ["A"], "question": "Would using double-sided printing reduce the amount of paper used by conference printers?", "metric": "Paper usage", "calls": 2, "tokens": 213}
+{"id": 5, "accepted": [], "question": "Would implementing a peak-hour pricing strategy reduce climbing gym overcrowding?", "metric": "Number of gym members", "calls": 1, "tokens": 177}
+{"id": 8, "accepted": [], "question": "Would [repeat soldering errors] reduce [weekly inspections]?", "metric": "soldering errors", "calls": 2, "tokens": 205}
+{"id": 13, "accepted": [], "question": "Would [online cancellation] reduce [phone queues]?", "metric": "Number of phone calls", "calls": 1, "tokens": 169}
+{"id": 6, "accepted": ["A"], "question": "Would using a cart system reduce the walking distances of hospital porters?", "metric": "Distance walked by porters", "calls": 2, "tokens": 219}
+{"id": 3, "accepted": ["A"], "question": "Would installing heat exchangers in the laundry process reduce the amount of hot wastewater discarded while still paying to heat incoming water?", "metric": "Hot wastewater discarded", "calls": 2, "tokens": 236}
+{"id": 7, "accepted": ["A"], "question": "Would [moderators] verify the accuracy of event listings from a single submission reduce [measurable target problem]?", "metric": "Accuracy of event listings", "calls": 2, "tokens": 231}
+{"id": 11, "accepted": ["A"], "question": "Would using keyed cartridges reduce the likelihood of inserting the wrong cartridges into the slots?", "metric": "Number of correct cartridge insertions", "calls": 2, "tokens": 220}
+{"id": 19, "accepted": [], "question": "", "calls": 0, "tokens": 0}
+{"id": 16, "accepted": [], "question": "Would [intervene in favor of candidates from prestigious universities] reduce [the number of applicants from prestigious universities]? Use the technique name and exact target noun", "metric": "Number of applicants from prestigious universities", "calls": 1, "tokens": 187}
+{"id": 0, "accepted": ["A"], "question": "Would [implementing a blind judging process] reduce [judges' favoring of famous designers]?", "metric": "Judges' overall score difference between entries by famous designers and unknown designers", "calls": 2, "tokens": 229}
+{"id": 14, "accepted": ["A"], "question": "Would implementing a late fee policy reduce the number of overdue boat rentals?", "metric": "Number of overdue rentals", "calls": 2, "tokens": 224}
+{"id": 2, "accepted": ["A"], "question": "Would [implementing real-time parking availability information] reduce [time spent visiting full parking garages]?", "metric": "Time spent visiting full parking garages", "calls": 2, "tokens": 227}
+{"id": 9, "accepted": [], "question": "Would [sending reminders] reduce [appointment time loss]?", "metric": "appointment time loss", "calls": 1, "tokens": 170}
+{"id": 1, "accepted": [], "question": "Would implementing a fine system reduce overdue equipment loans in tool libraries?", "metric": "Overdue equipment loans", "calls": 2, "tokens": 209}
+{"id": 4, "accepted": ["A"], "question": "Would [intensive training] reduce [tour guide forgetfulness]?", "metric": "forgetfulness", "calls": 2, "tokens": 202}
+{"id": 20, "accepted": [], "question": "Would sending reminders reduce missed exhibitions?", "metric": "Number of exhibitions attended", "calls": 2, "tokens": 187}

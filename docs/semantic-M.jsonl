@@ -1,0 +1,12 @@
+{"case": 2, "question": null, "reason": "duplicate", "calls": 4, "tokens": 495, "seconds": 4.843}
+{"case": 4, "question": null, "reason": "duplicate", "calls": 3, "tokens": 487, "seconds": 3.281}
+{"case": 1, "question": null, "reason": "duplicate", "calls": 4, "tokens": 513, "seconds": 3.532}
+{"case": 6, "question": null, "reason": "duplicate", "calls": 4, "tokens": 504, "seconds": 3.265}
+{"case": 0, "question": null, "reason": "duplicate", "calls": 4, "tokens": 523, "seconds": 3.422}
+{"case": 5, "question": null, "reason": "duplicate", "calls": 4, "tokens": 546, "seconds": 4.109}
+{"case": 9, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 7, "question": null, "reason": "target_evidence", "calls": 4, "tokens": 510, "seconds": 3.14}
+{"case": 8, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 11, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.016}
+{"case": 10, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 3, "question": "How effective is a checklist system in preventing nurses from forgetting supplies when preparing treatment carts?", "calls": 3, "tokens": 499, "seconds": 3.765}

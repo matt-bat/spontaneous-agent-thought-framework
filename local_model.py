@@ -101,16 +101,17 @@ class LocalEvaluator:
         self.budget.reported += sum(counts)
         return result
 
-    def novel(self, text):
+    def novel(self, text, *, comparison=None):
         """True only for a clear pass. Inspect match for duplicate vs uncertain."""
         self.match, self.similarity = None, None
+        references = self.corpus if comparison is None else comparison
         if not normalized(text):
             raise ValueError("empty proposal")
-        if any(normalized(t) == normalized(text) for t in self.corpus):
+        if any(normalized(t) == normalized(text) for t in references):
             self.match, self.similarity = "exact", 1.0
             return False
-        for i in range(0, len(self.corpus), 8):
-            batch = [text, *self.corpus[i:i+8]]
+        for i in range(0, len(references), 8):
+            batch = [text, *references[i:i+8]]
             result = self.call("embed", {"model": "all-minilm:22m", "input": batch,
                                "truncate": False}, 512 * len(batch))
             vectors = result.get("embeddings")
@@ -204,4 +205,3 @@ class LocalEvaluator:
             self.duplicates += 1
             return replace(decision, candidate=None)
         return decision
-

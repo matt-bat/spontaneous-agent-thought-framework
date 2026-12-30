@@ -1,0 +1,16 @@
+{"case": 4, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 309, "seconds": 3.593}
+{"case": 15, "question": null, "draft": "Could pilots' checklist prevent painters from making errors in their portraits?", "reason": "unsupported_relationship", "calls": 2, "tokens": 305, "seconds": 2.281}
+{"case": 13, "question": null, "draft": "Could libraries reserve books for waiting readers and forests count birds in a nature reserve?", "reason": "unsupported_relationship", "calls": 2, "tokens": 307, "seconds": 2.344}
+{"case": 1, "question": "Could print shops' batch jobs reduce bakeries' setup time by optimizing workflow?", "draft": "Could print shops' batch jobs reduce bakeries' setup time by optimizing workflow?", "calls": 2, "tokens": 312, "seconds": 2.281}
+{"case": 9, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 324, "seconds": 2.328}
+{"case": 6, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 321, "seconds": 2.266}
+{"case": 0, "question": null, "draft": null, "reason": "grounding", "calls": 1, "tokens": 285, "seconds": 2.609}
+{"case": 2, "question": "Could the mechanism of unexpected passenger reservation help shelters manage unexpected visitors?", "draft": "Could the mechanism of unexpected passenger reservation help shelters manage unexpected visitors?", "calls": 2, "tokens": 297, "seconds": 2.079}
+{"case": 11, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 319, "seconds": 2.406}
+{"case": 14, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 1, "tokens": 298, "seconds": 2.922}
+{"case": 12, "question": null, "draft": "Could designers' image rotation benefit from learning from farms' crop rotation?", "reason": "unsupported_relationship", "calls": 2, "tokens": 295, "seconds": 2.157}
+{"case": 10, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 321, "seconds": 2.312}
+{"case": 5, "question": null, "draft": "Could schools detect defects early by using a similar technique to factories?", "reason": "unsupported_relationship", "calls": 2, "tokens": 301, "seconds": 2.0}
+{"case": 7, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 1, "tokens": 281, "seconds": 2.437}
+{"case": 3, "question": "Could drivers' tire rotation technique be applied to gym treadmills to observe uneven wear?", "draft": "Could drivers' tire rotation technique be applied to gym treadmills to observe uneven wear?", "calls": 2, "tokens": 321, "seconds": 2.547}
+{"case": 8, "question": null, "draft": "Could schools' milestone-based approach reduce software project deadlines?", "reason": "unsupported_relationship", "calls": 2, "tokens": 298, "seconds": 1.984}

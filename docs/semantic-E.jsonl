@@ -1,0 +1,16 @@
+{"case": 4, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 176, "seconds": 2.313}
+{"case": 15, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 181, "seconds": 1.203}
+{"case": 13, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 191, "seconds": 1.406}
+{"case": 1, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 187, "seconds": 1.266}
+{"case": 9, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 198, "seconds": 1.265}
+{"case": 6, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 173, "seconds": 0.86}
+{"case": 0, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 180, "seconds": 1.094}
+{"case": 2, "question": "Would increasing the frequency of staff patrols in the library reduce the time visitors spend searching for books?", "draft": "Would increasing the frequency of staff patrols in the library reduce the time visitors spend searching for books?", "calls": 3, "tokens": 410, "seconds": 2.734}
+{"case": 11, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 180, "seconds": 1.078}
+{"case": 14, "question": null, "reason": "negated_evidence", "draft": null, "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 12, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 170, "seconds": 0.969}
+{"case": 10, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 182, "seconds": 1.14}
+{"case": 5, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 189, "seconds": 1.188}
+{"case": 7, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 177, "seconds": 0.953}
+{"case": 3, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 174, "seconds": 1.0}
+{"case": 8, "question": null, "reason": "role_mismatch", "draft": null, "calls": 1, "tokens": 180, "seconds": 1.047}

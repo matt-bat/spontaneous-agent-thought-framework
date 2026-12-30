@@ -1,4 +1,16 @@
-# Benchmark results · 0.4.0-alpha
+# Benchmark results
+
+## 0.5.0 development
+
+| Study | Main comparison | Limitation |
+|---|---|---|
+| [Directed analogies](Semantic-Pilot.md) | The hybrid abstained on all 12 final pairs. | Similarity rejected promising transfers. |
+| [Conceptual novelty](Conceptual-Novelty.md) | 10 useful questions versus 7 for similarity across 44 pairs. | The second panel tied on useful yield. |
+| [Open discovery](Discovery.md) | 9 useful questions versus 6 for similarity across a separate 44 pairs. | Strict discovery still emitted 5 unsupported questions. |
+
+Use the linked protocols for paired counts, controls and reproduction commands. The studies use synthetic fixtures and single-reviewer judgments.
+
+# 0.4.0-alpha
 
 ## Propagation
 

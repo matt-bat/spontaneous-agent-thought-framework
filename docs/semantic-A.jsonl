@@ -1,0 +1,16 @@
+{"case": 4, "question": null, "draft": "Could engineers test a small prototype to catch defects before publishers print entire editions?", "reason": "unsupported_relationship", "calls": 2, "tokens": 290, "seconds": 3.437}
+{"case": 15, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 305, "seconds": 2.172}
+{"case": 13, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 296, "seconds": 2.172}
+{"case": 1, "question": null, "draft": "Could clinics reduce setup time by transferring a technique from factories?", "reason": "unverified_relationship", "calls": 2, "tokens": 291, "seconds": 2.031}
+{"case": 9, "question": null, "draft": "Could pharmacies run out of supplies if they reorder when inventory falls below a threshold?", "reason": "unsupported_relationship", "calls": 2, "tokens": 328, "seconds": 2.375}
+{"case": 6, "question": null, "draft": "Could shops' popularity-based product grouping technique be applied to archivists' record retrieval to reduce time?", "reason": "unsupported_relationship", "calls": 2, "tokens": 330, "seconds": 2.453}
+{"case": 0, "question": "Could the mechanism of staggered entry times at theaters be applied to reduce boarding chaos at ferry gates?", "draft": "Could the mechanism of staggered entry times at theaters be applied to reduce boarding chaos at ferry gates?", "calls": 2, "tokens": 329, "seconds": 2.578}
+{"case": 2, "question": "Could hospitals' bed reservation system be adapted to prevent hotels from turning away guests?", "draft": "Could hospitals' bed reservation system be adapted to prevent hotels from turning away guests?", "calls": 2, "tokens": 311, "seconds": 2.344}
+{"case": 11, "question": null, "draft": "Could pilots' checklist prevent forgetting items like caterers do?", "reason": "unsupported_relationship", "calls": 2, "tokens": 305, "seconds": 2.063}
+{"case": 14, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 1, "tokens": 261, "seconds": 2.046}
+{"case": 12, "question": null, "draft": "Could hospitals' bed reservation system be adapted for gardeners to manage flower bed photography?", "reason": "unsupported_relationship", "calls": 2, "tokens": 310, "seconds": 2.329}
+{"case": 10, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 2, "tokens": 306, "seconds": 2.093}
+{"case": 5, "question": null, "draft": "Could pilots' checklist prevent caterers from forgetting items?", "reason": "unsupported_relationship", "calls": 2, "tokens": 301, "seconds": 1.984}
+{"case": 7, "question": null, "draft": null, "reason": "unsupported_relationship", "calls": 1, "tokens": 268, "seconds": 2.203}
+{"case": 3, "question": "Could farmers' rotation technique reduce uneven wear on delivery vans?", "draft": "Could farmers' rotation technique reduce uneven wear on delivery vans?", "calls": 2, "tokens": 290, "seconds": 1.953}
+{"case": 8, "question": null, "draft": "Could factories reclaim waste heat to reduce energy use while bakeries vent hot air to heat water?", "reason": "unsupported_relationship", "calls": 2, "tokens": 328, "seconds": 2.562}

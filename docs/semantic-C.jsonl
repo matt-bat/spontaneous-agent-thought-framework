@@ -1,0 +1,16 @@
+{"case": 4, "question": null, "reason": "relationship_audit", "draft": "Would using a smaller, more controlled sample size reduce the likelihood of errors in the final product?", "calls": 3, "tokens": 477, "seconds": 4.359}
+{"case": 15, "question": null, "reason": "negated_evidence", "draft": null, "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 13, "question": null, "reason": "incomplete_transfer", "draft": null, "calls": 1, "tokens": 209, "seconds": 1.468}
+{"case": 1, "question": null, "reason": "relationship_audit", "draft": "Would scheduling clinics to batch process samples instead of individually reduce setup time?", "calls": 3, "tokens": 423, "seconds": 2.204}
+{"case": 9, "question": "Would reducing the reorder interval for pharmacies decrease their stockouts?", "draft": "Would reducing the reorder interval for pharmacies decrease their stockouts?", "calls": 3, "tokens": 473, "seconds": 2.844}
+{"case": 6, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 259, "seconds": 1.5}
+{"case": 0, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 259, "seconds": 1.766}
+{"case": 2, "question": null, "reason": "relationship_audit", "draft": "Would reducing the number of hotel rooms available reduce the likelihood of unexpected guests?", "calls": 3, "tokens": 439, "seconds": 2.219}
+{"case": 11, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 250, "seconds": 1.5}
+{"case": 14, "question": null, "reason": "incomplete_transfer", "draft": null, "calls": 1, "tokens": 197, "seconds": 1.188}
+{"case": 12, "question": null, "reason": "incomplete_transfer", "draft": null, "calls": 1, "tokens": 197, "seconds": 1.234}
+{"case": 10, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 233, "seconds": 1.234}
+{"case": 5, "question": null, "reason": "relationship_audit", "draft": "Would using a checklist for packing orders reduce the likelihood of forgetting items?", "calls": 3, "tokens": 471, "seconds": 2.813}
+{"case": 7, "question": null, "reason": "relationship_audit", "draft": "Would separating tasks by priority reduce waiting time?", "calls": 3, "tokens": 452, "seconds": 2.672}
+{"case": 3, "question": null, "reason": "relationship_audit", "draft": "Would switching between different pastures reduce wear on the horses?", "calls": 3, "tokens": 419, "seconds": 2.25}
+{"case": 8, "question": null, "reason": "duplicate", "draft": null, "calls": 2, "tokens": 255, "seconds": 1.563}

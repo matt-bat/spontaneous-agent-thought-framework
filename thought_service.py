@@ -153,6 +153,9 @@ def main():
     source.add_argument("--snapshot")
     source.add_argument("--demo", action="store_true")
     evaluation = parser.add_mutually_exclusive_group()
+    evaluation.add_argument('--discover',action='store_true',help='experimental open-vocabulary mechanism discovery')
+    evaluation.add_argument('--conceptual',action='store_true',help='experimental application novelty filter')
+    evaluation.add_argument('--semantic',action='store_true',help='experimental directed analogy fallback')
     evaluation.add_argument('--validate-relations', action='store_true')
     evaluation.add_argument('--refine', action='store_true', help='validate and revise pairwise analogies')
     parser.add_argument('--wave-index')
@@ -201,9 +204,15 @@ def main():
             index = json.load(source_file,object_pairs_hook=unique_fields)
     from local_model import LocalEvaluator
     from transfer import AnchoredEvaluator
+    from discovery import DiscoveryEvaluator
+    from conceptual import ConceptEvaluator
+    from semantic import HybridEvaluator
     from refinement import RelationshipEvaluator
     runtime = Runtime(args.database,web,idle=args.idle,allow_atlas=args.allow_atlas,
-                      factory=(AnchoredEvaluator if args.refine else
+                      factory=(DiscoveryEvaluator if args.discover else
+                               ConceptEvaluator if args.conceptual else
+                               HybridEvaluator if args.semantic else
+                               AnchoredEvaluator if args.refine else
                                RelationshipEvaluator if args.validate_relations else LocalEvaluator),
                       wave_mode=args.wave,wave_index=index)
     with Server(runtime, os.environ["THOUGHT_TOKEN"], int(os.getenv("THOUGHT_PORT","8176"))) as server:

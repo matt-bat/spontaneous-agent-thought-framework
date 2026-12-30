@@ -1,0 +1,12 @@
+{"case": 2, "question": null, "reason": "duplicate", "calls": 4, "tokens": 506, "seconds": 3.828}
+{"case": 4, "question": null, "reason": "duplicate", "calls": 3, "tokens": 487, "seconds": 3.204}
+{"case": 1, "question": null, "reason": "duplicate", "calls": 4, "tokens": 508, "seconds": 3.187}
+{"case": 6, "question": null, "reason": "duplicate", "calls": 4, "tokens": 516, "seconds": 3.297}
+{"case": 0, "question": null, "reason": "duplicate", "calls": 4, "tokens": 512, "seconds": 2.921}
+{"case": 5, "question": null, "reason": "duplicate", "calls": 4, "tokens": 557, "seconds": 3.969}
+{"case": 9, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.015}
+{"case": 7, "question": null, "reason": "target_evidence", "calls": 4, "tokens": 510, "seconds": 3.125}
+{"case": 8, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 11, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 10, "question": null, "reason": "missing_direction", "calls": 0, "tokens": 0, "seconds": 0.0}
+{"case": 3, "question": null, "reason": "duplicate", "calls": 4, "tokens": 528, "seconds": 3.25}

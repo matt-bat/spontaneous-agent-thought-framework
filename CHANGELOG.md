@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · 0.5.0 development
+
+- Added three opt-in evaluators for directed analogy, conceptual novelty and open-ended discovery.
+- Recheck path permissions around model calls. Keep previous proposals in novelty screening even when a cited observation is exempt.
+- Added paired Ollama studies, raw synthetic outputs, scoring sheets and replay tests. See the [research index](docs/Results.md).
+- Kept all evaluation defaults unchanged. Mechanism discovery can still reverse an intervention or mistake a word match for a causal connection.
+
 ## 0.4.0-alpha · Adaptive 3D propagation and thought refinement
 
 Research prerelease following the Milestone 2 memory-web prototype.

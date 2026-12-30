@@ -1,10 +1,18 @@
 # Spontaneous Agent Thought Framework
 
-**v0.4.0-alpha · Python 3.12 · Local research prototype · [Unlicense](LICENSE)**
+**v0.5.0 in development · [Latest prerelease v0.4.0-alpha](https://github.com/matt-bat/spontaneous-agent-thought-framework/releases/tag/v0.4.0-alpha) · Python 3.12 · [Unlicense](LICENSE)**
 
 Could staggering school dismissals reduce hallway crowding in the same way that staggered ferry departures ease congestion? This project explores how an agent can find a connection like that in its memories, turn it into a testable question, and leave it for review.
 
 [Release announcement](docs/Release-0.4.0.md) · [Benchmarks](docs/Results.md) · [Roadmap](ROADMAP.md) · [Original proposal](docs/Original-Proposal.md)
+
+## Development update · Discovering unfamiliar techniques
+
+Can anonymous voting help junior engineers share their views in a design review? Our local model proposed that experiment without needing a predefined category for anonymity.
+
+On 44 synthetic pairs outside our original vocabulary, strict discovery retained **9 useful questions and 5 unsupported ones**. Similarity screening retained 6 useful and 8 unsupported. Discovery trailed on the first panel and led on the second. A single reviewer scored shuffled outputs, so the next step is independent review.
+
+[Inspect the results](docs/Discovery.md) · [Review the questions](docs/discovery-replication-review.csv) · [See the next experiments](ROADMAP.md)
 
 ## Try it offline
 
@@ -70,7 +78,15 @@ In energy modes a weak link can pass some energy onward. A denied path receives 
 | Local inference, novelty and scheduling | Opt-in, budgeted | [Local evaluation](docs/Local-Evaluation.md) |
 | Relationship checks and refinement | Experimental, English only | [Quality study](docs/Thought-Quality.md) |
 
-The default wave remains legacy. Add `--wave controlled` to the service command to test variable depth. Choose `--validate-relations` for conservative filtering or `--refine` for a draft and a possible revision. The latter two flags are mutually exclusive.
+The default wave remains legacy. Add `--wave controlled` to the service command to test variable depth. Choose `--validate-relations` for conservative filtering or `--refine` for a draft and a possible revision. The evaluation flags are mutually exclusive. On the development branch, try one of these additional modes with the same local Ollama setup.
+
+| Flag | What it tests |
+|---|---|
+| `--semantic` | [Directed analogies](docs/Semantic-Pilot.md) with a model fallback |
+| `--conceptual` | [New applications](docs/Conceptual-Novelty.md) of eight known technique families |
+| `--discover` | [Open-ended discovery](docs/Discovery.md) with evidence checks |
+
+The two novelty studies use different scenarios. Compare methods within a study. All generated questions require review.
 
 ## What the evidence supports
 
