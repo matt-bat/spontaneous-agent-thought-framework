@@ -34,6 +34,9 @@ export class ThoughtClient {
   cancel(id) { return this.#send("runs/" + this.#id(id) + "/cancel", {}); }
   atlas() { return this.#send("atlas"); }
   async thoughts() { return (await this.#send("thoughts")).items; }
+  async mechanisms() { return (await this.#send("mechanisms")).items; }
+  approveMechanism(id,triggers,principle) { return this.#send("mechanisms/"+this.#id(id)+"/approve",{triggers,principle}); }
+  revokeMechanism(id) { return this.#send("mechanisms/"+this.#id(id)+"/revoke",{}); }
   feedback(id, rating) { return this.#send("thoughts/" + this.#id(id) + "/feedback", {rating}); }
   activity() { return this.#send("activity", {}); }
   observe(key, text, related, source) { return this.#send("observations", {key, text, related, source}); }

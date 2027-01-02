@@ -24,10 +24,32 @@ def dispatch(runtime, method, path, body):
         if type(body) is not dict or set(body) != set(names):
             raise Fault(400, "invalid_fields")
 
+    learning=getattr(runtime.factory,"learning_enabled",False) is True
+    if learning and method=="GET" and path=="/v1/mechanisms":
+        from mechanism_store import records
+        with runtime.lock:
+            web=runtime.view()
+            with runtime.state.write() as db:
+                items=records(db).values()
+            return {"items":[{"id":r.run,"triggers":list(r.triggers),"principle":r.principle,
+                              "reviewed":r.reviewed,"evidence":list(r.evidence)}
+                             for r in items if r.visible(web,runtime.guard)]}
+    if learning and method=="POST" and re.fullmatch(r"/v1/mechanisms/[a-f0-9]{32}/(approve|revoke)",path):
+        from mechanism_store import approve,revoke
+        run=path.split("/")[-2]
+        with runtime.lock:
+            if path.endswith("/approve"):
+                fields("triggers","principle")
+                approve(runtime.state,runtime.view(),runtime.guard,run,**body)
+            else:
+                fields()
+                if not revoke(runtime.state,run):
+                    raise Fault(404,"unknown_mechanism")
+            return {"ok":True}
     if method == "GET":
         if path == "/v1/capabilities":
             return {"version": "1.0", "pid": os.getpid(), "instance": INSTANCE, "idle": runtime.idle, "daily_reserved": runtime.state.usage(),
-                    "wave": runtime.wave_mode, "features": ["runs","cancel","thoughts","feedback","activity","pause"] + ([] if runtime.wave_mode=="cross" else ["observations"]) + (["atlas"] if runtime.allow_atlas else [])}
+                    "wave": runtime.wave_mode, "features": ["runs","cancel","thoughts","feedback","activity","pause"] + ([] if runtime.wave_mode=="cross" else ["observations"]) + (["atlas"] if runtime.allow_atlas else []) + (["mechanisms"] if learning else [])}
         if path == "/v1/atlas":
             return runtime.atlas()
         if path == "/v1/thoughts":
@@ -153,6 +175,13 @@ def main():
     source.add_argument("--snapshot")
     source.add_argument("--demo", action="store_true")
     evaluation = parser.add_mutually_exclusive_group()
+    evaluation.add_argument('--causal',action='store_true',help='check intervention and effect direction')
+    evaluation.add_argument('--autonomous-learn',action='store_true',help='choose eligible origins and suppress repeated applications across sessions')
+    evaluation.add_argument('--explore-learn',action='store_true',help='adaptive exploration, causal checks and context-specific feedback')
+    evaluation.add_argument('--cached-learn',action='store_true',help='cache approved mechanism embeddings in SQLite')
+    evaluation.add_argument('--adaptive-learn',action='store_true',help='cache approved embeddings and weight matches by reviewed outcomes')
+    evaluation.add_argument('--semantic-learn',action='store_true',help='rank approved mechanisms and review weak evidence matches')
+    evaluation.add_argument('--learn',action='store_true',help='causal checks and reviewer-approved memory')
     evaluation.add_argument('--discover',action='store_true',help='experimental open-vocabulary mechanism discovery')
     evaluation.add_argument('--conceptual',action='store_true',help='experimental application novelty filter')
     evaluation.add_argument('--semantic',action='store_true',help='experimental directed analogy fallback')
@@ -204,12 +233,24 @@ def main():
             index = json.load(source_file,object_pairs_hook=unique_fields)
     from local_model import LocalEvaluator
     from transfer import AnchoredEvaluator
+    from causal import CausalEvaluator, LearningEvaluator
+    from autonomy import AutonomousExplorer
+    from exploration import GuardedExplorer
+    from adaptive_memory import CachedMemory,WeightedMemory
+    from semantic_memory import RoleMemory
     from discovery import DiscoveryEvaluator
     from conceptual import ConceptEvaluator
     from semantic import HybridEvaluator
     from refinement import RelationshipEvaluator
     runtime = Runtime(args.database,web,idle=args.idle,allow_atlas=args.allow_atlas,
-                      factory=(DiscoveryEvaluator if args.discover else
+                      factory=(AutonomousExplorer if args.autonomous_learn else
+                               GuardedExplorer if args.explore_learn else
+                               WeightedMemory if args.adaptive_learn else
+                               CachedMemory if args.cached_learn else
+                               RoleMemory if args.semantic_learn else
+                               LearningEvaluator if args.learn else
+                               CausalEvaluator if args.causal else
+                               DiscoveryEvaluator if args.discover else
                                ConceptEvaluator if args.conceptual else
                                HybridEvaluator if args.semantic else
                                AnchoredEvaluator if args.refine else

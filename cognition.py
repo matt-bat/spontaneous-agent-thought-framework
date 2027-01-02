@@ -77,6 +77,10 @@ def generate(web, guard, evaluator: Evaluator, *, seed, prior=None, visits=None,
         if focus not in web.nodes or guard((focus,)) is not True:
             return ()
         origins = (focus,)
+    elif callable(getattr(type(evaluator),"origins",None)):
+        origins=evaluator.origins(web,guard,rng)
+        if not origins:
+            return ()
     else:
         origins = seeds(web, guard, rng, prior=prior, visits=visits, count=count)
     path, decisions = (), []
@@ -85,6 +89,8 @@ def generate(web, guard, evaluator: Evaluator, *, seed, prior=None, visits=None,
         weights = web.wave(paths, guard)
         if not weights:
             break
+        if getattr(type(evaluator),"explore",False) is True:
+            weights=evaluator.prioritize(weights)
         prefix, dest = rng.choices(list(weights), list(weights.values()))[0]
         path = (*prefix, dest)
         if guard(path) is not True:

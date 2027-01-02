@@ -1,0 +1,12 @@
+# Semantic retrieval and validation trial
+
+The panel in retrieval_cases.py was written before the new runs. It includes eight indirect cues, four literal triggers, four unrelated techniques, and eight checks for repeated practices, prior proposals, negation, reversed direction and spurious associations. The same eight previously curated approvals from causal_training.py are reused in a reopened database. Expected record IDs are for scoring only.
+
+A is lexical retrieval and the current causal validator. B uses semantic retrieval with the same validator. C and D replay the exact drafts from A and B respectively, with additional semantic checks for soft lexical rejections. D versus A measures the combined change. B versus A and D versus C isolate retrieval. C versus A and D versus B isolate validation. Compare new admissions on the same draft, including false positives. Calculate exact paired two-sided sign tests on useful outcomes. This is an exploratory panel, with no multiple-testing adjustment. Equal ceilings per arm are 16,384 reserved tokens, eight calls and 90 seconds. Replays do not regenerate or charge for the cached generation.
+
+Grade the shuffled question text in the context of both observations and any previous proposal, with arm names concealed. Give 2 for a new feasible target-side action preserving the source mechanism and direction with an observable benefit. Give 1 for a plausible but underspecified transfer or a question requiring substantial editing. Give 0 for a control emission, repetition, reversal, invention, unrelated answer or incompatible objects. Retain errors and abstentions in the denominator. Do not credit a generic restatement. Grades measure the question, not the accuracy of the metric field. One reviewer authored the cases and can infer some methods from phrasing.
+
+
+## Role checks and replication
+
+E adds target-need and actor screening and a lexical recovery path for incomplete action fields. It replays the semantic B draft. E was developed after inspection of the first panel. Its initial results are exploratory. Freeze E and test A through E on the 16 pairs in retrieval_repeat.py. These include eight indirect cues, two literal triggers, two unrepresented techniques and four controls. The same ratings rubric applies to both panels. In a replay the model does not spend the original generation tokens again. Counts are actual calls, not a standalone runtime cost estimate.

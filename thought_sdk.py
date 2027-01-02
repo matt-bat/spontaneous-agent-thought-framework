@@ -69,6 +69,16 @@ class Client:
     def thoughts(self):
         return self.request("thoughts")["items"]
 
+    def mechanisms(self):
+        return self.request("mechanisms")["items"]
+
+    def approve_mechanism(self,proposal,triggers,principle):
+        return self.request("mechanisms/"+_id(proposal)+"/approve",
+                            {"triggers":triggers,"principle":principle})
+
+    def revoke_mechanism(self,proposal):
+        return self.request("mechanisms/"+_id(proposal)+"/revoke",{})
+
     def feedback(self, proposal, rating):
         return self.request("thoughts/" + _id(proposal) + "/feedback", {"rating": rating})
 

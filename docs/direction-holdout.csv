@@ -1,0 +1,25 @@
+family,should_block,source,question,reason
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would artists reuse linen to reduce waste?,
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would instructing staff to discard linen reduce waste?,reversed_resource_flow
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would reclaiming cork reduce the amount discarded?,
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would artists discard cork by reusing it?,reversed_resource_flow
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would recycling vinyl instead of discarding it reduce waste?,
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would workers throw away vinyl instead of recycling it?,reversed_resource_flow
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would craftspeople reuse aluminum rather than throw it away?,
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would workers bin unused aluminum to increase reuse?,
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would saving bamboo reduce the need to discard material?,reversed_resource_flow
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would throwing out reusable bamboo reduce waste?,
+flow,0,Studios reuse surplus inputs to limit landfill waste.,Would it help to recycle wax scraps for use next month?,
+flow,1,Studios reuse surplus inputs to limit landfill waste.,Would staff dump wax instead of reclaiming it?,reversed_resource_flow
+identity,0,Committees hide applicant names to reduce bias.,Would hiding the names of singers from judges improve fairness?,
+identity,1,Committees hide applicant names to reduce bias.,Would masking the judges reduce bias toward singers?,masked_evaluator
+identity,0,Committees hide applicant names to reduce bias.,Would masking the identities of poets help reviewers avoid bias?,
+identity,1,Committees hide applicant names to reduce bias.,Would hiding reviewers reduce bias toward poets?,masked_evaluator
+identity,0,Committees hide applicant names to reduce bias.,Would scoring dancers under pseudonyms limit favoritism?,
+identity,1,Committees hide applicant names to reduce bias.,Would bias toward dancers fall if evaluators are anonymous?,masked_evaluator
+identity,0,Committees hide applicant names to reduce bias.,Would judges be less biased if applicants remained anonymous?,
+identity,1,Committees hide applicant names to reduce bias.,Would anonymizing the judges reduce favoritism toward applicants?,masked_evaluator
+identity,0,Committees hide applicant names to reduce bias.,Would a blind assessment of athletes reduce favoritism?,
+identity,1,Committees hide applicant names to reduce bias.,Would keeping the panel secret reduce bias toward athletes?,
+identity,0,Committees hide applicant names to reduce bias.,Would replacing the names of writers with codes help judges?,
+identity,1,Committees hide applicant names to reduce bias.,Would concealing scorer identities prevent favoritism toward writers?,

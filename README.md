@@ -6,6 +6,18 @@ Could staggering school dismissals reduce hallway crowding in the same way that 
 
 [Release announcement](docs/Release-0.4.0.md) · [Benchmarks](docs/Results.md) · [Roadmap](ROADMAP.md) · [Original proposal](docs/Original-Proposal.md)
 
+## Causal learning preview
+
+Use `--semantic-learn` for [meaning-based retrieval and additional causal checks](docs/Semantic-Retrieval.md). This opt-in mode uses the same approved records as `--learn`.
+
+Use `--cached-learn` to persist authorized mechanism vectors in the agent database or `--adaptive-learn` to additionally weight eligible matches by reviewed outcomes. See the [eight-day simulation and review](docs/Adaptive-Memory.md) for results and limitations.
+
+Try `--explore-learn` for persistent route exploration, recipient and direction checks, and context-weighted feedback. See the [six-arm comparison and free-origin test](docs/Explorer.md) for quality tradeoffs and limitations.
+
+Use `--autonomous-learn` for connected origin selection and persistent application-level duplicate checks. In the [20-day simulated holdout](docs/Autonomous-Origins.md), this mode found 14 distinct strong transfers versus seven for the baseline, with no repeated inbox pairs. Six unsupported suggestions still reached the inbox. Keep review enabled.
+
+Try `--causal` for action and outcome checks or `--learn` for persistent reviewer-approved principles. Read the [operating guide and paired results](docs/Causal-Learning.md) before enabling reuse.
+
 ## Development update · Discovering unfamiliar techniques
 
 Can anonymous voting help junior engineers share their views in a design review? Our local model proposed that experiment without needing a predefined category for anonymity.

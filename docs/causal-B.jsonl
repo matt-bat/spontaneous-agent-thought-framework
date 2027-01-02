@@ -1,0 +1,20 @@
+{"id": 2, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 212}
+{"id": 9, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 208}
+{"id": 0, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 212}
+{"id": 4, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 208}
+{"id": 6, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 203}
+{"id": 14, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "existing_practice", "calls": 1, "tokens": 203}
+{"id": 3, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 211}
+{"id": 13, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 199}
+{"id": 12, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 210}
+{"id": 7, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 201}
+{"id": 17, "question": "", "draft": "", "memory": null, "reason": "ineligible_evidence", "calls": 0, "tokens": 0}
+{"id": 19, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 210}
+{"id": 16, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 200}
+{"id": 11, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 210}
+{"id": 18, "question": "", "draft": "Would sending reminders to musicians improve their adherence to rehearsal deadlines?", "memory": null, "reason": "missing_direction", "calls": 1, "tokens": 194}
+{"id": 10, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 209}
+{"id": 1, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 205}
+{"id": 5, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 208}
+{"id": 8, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "unlinked_action", "calls": 1, "tokens": 210}
+{"id": 15, "question": "", "draft": "Would this action, compared with current practice, improve a specific target outcome?", "memory": null, "reason": "existing_practice", "calls": 1, "tokens": 205}

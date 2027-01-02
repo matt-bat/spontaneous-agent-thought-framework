@@ -1,0 +1,22 @@
+"""New recipient settings. No labels or reviewer notes passed as facts."""
+CASES=[
+("Panels hide applicant names to reduce favoritism.","Poetry jurors favor familiar poets when rating submissions."),
+("Inspectors require independent verification to catch mistakes.","Dispatchers miss routing errors when reviewing their own schedules."),
+("Depots place frequently used parts nearby to reduce walking.","Researchers walk long distances to collect common lab supplies."),
+("Retailers reuse shipping boxes to reduce packaging waste.","Theater crews discard usable scenery after each performance."),
+("Gyms send reminders to reduce missed bookings.","Dog owners forget grooming appointments and waste reserved slots."),
+("Ferries allow online check-in to shorten waiting lines.","Campers wait in long registration lines at park entrances."),
+("Workshops offer adjustable tables to accommodate different heights.","Classroom desks cause discomfort for students of different heights."),
+("Publishers sell subscriptions to stabilize income.","Art studios struggle with unpredictable revenue from occasional sales."),
+("Employers use anonymous voting to reduce pressure to conform.","Student delegates echo popular opinions during open elections."),
+("Clinics send deadline alerts to prevent overdue forms.","Tenants miss rental renewal deadlines and pay penalties."),
+("Factories use sound insulation to reduce noise exposure.","Readers struggle to concentrate because of traffic noise outside libraries."),
+("Baristas weigh ingredients to reduce variation between drinks.","Bakers see inconsistent loaf sizes when measuring flour by eye."),
+("Designers add tactile markers to help users distinguish controls by touch.","Operators confuse similar buttons in darkness."),
+("Vineyards use shade screens to reduce heat damage.","Seedlings suffer heat damage under intense afternoon sunlight."),
+("Auditors require independent verification to catch mistakes.","Payroll staff already use independent verification but errors persist."),
+("Clubs send reminders to reduce missed meetings.","Volunteers currently receive reminders but miss shifts."),
+("Committees hide names to reduce reputation bias.","Gallery judges favor famous painters.","Would concealing painter names help gallery judges avoid reputation bias?"),
+("Libraries offer online check-in to shorten lines.","Visitors must not check in online because original identification is required."),
+("Musicians miss rehearsal deadlines.","Producers send reminders to avoid missed deadlines."),
+("Manufacturers reuse discarded materials to reduce waste.","Historians study how writers reuse metaphors in poetry.")]

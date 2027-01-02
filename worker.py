@@ -72,6 +72,8 @@ class State:
             db.execute("""CREATE TABLE IF NOT EXISTS feedback(
                 run TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, rating TEXT)""")
             db.execute("CREATE INDEX IF NOT EXISTS recent ON inbox(created DESC)")
+            from mechanism_store import install
+            install(db)
 
     @contextmanager
     def write(self):
@@ -113,12 +115,16 @@ class State:
     def recent(self, web, guard):
         """Only return current, authorized evidence from this private agent store."""
         with self.write() as db:
-            rows = db.execute("""SELECT run,proposal,fingerprint,rating FROM inbox
-                JOIN feedback USING(run) WHERE created>=?
+            from mechanism_store import records
+            rules=records(db)
+            rows = db.execute("""SELECT run,proposal,fingerprint,rating,parent FROM inbox
+                JOIN feedback USING(run) LEFT JOIN mechanism_use ON child=run WHERE created>=?
                 ORDER BY created DESC,inbox.rowid DESC LIMIT 256""",
                               (self.clock()-604800,)).fetchall()
         current = []
-        for run, raw, digest, rating in rows:
+        for run, raw, digest, rating, parent in rows:
+            if parent and (parent not in rules or not rules[parent].visible(web,guard)):
+                continue
             decision = json.loads(raw)
             ids = tuple(decision["evidence"])
             if (all(k in web.nodes and guard((k,)) is True for k in ids)
@@ -204,6 +210,8 @@ def run_once(web, guard, state, *, limits=Limits(), stop=None, scheduled=False,
 
         model = evaluator_factory(budget, past, sources=sources.values(), post=checked_post,
                                threshold=threshold)
+        if getattr(model,"learning_enabled",False) is True:
+            model.bind_store(state,web,guard)
         def permitted(path):
             budget.remaining()
             return all(k in sources for k in path) and guard(path) is True
@@ -213,6 +221,10 @@ def run_once(web, guard, state, *, limits=Limits(), stop=None, scheduled=False,
         with state.write() as db:
             budget.verify(db)
             if proposal:
+                parent=getattr(model,"used_run",None)
+                if parent:
+                    model.verify_rule(db)
+                    db.execute("INSERT INTO mechanism_use VALUES(?,?)",(owner,parent))
                 if not permitted(proposal.evidence):
                     raise Halt("policy changed")
                 db.execute("INSERT INTO inbox VALUES(?,?,?,?)",
@@ -227,6 +239,8 @@ def run_once(web, guard, state, *, limits=Limits(), stop=None, scheduled=False,
                       "decision": asdict(proposal) if proposal else None,
                       "duplicates": getattr(model, "duplicates", 0),
                       "calls": budget.calls, "reserved": budget.tokens, "reported": budget.reported}
+            if getattr(type(model),"explore",False) is True:
+                model.save_visits(db)
             if commit is not None:
                 commit(db, result)
         return result

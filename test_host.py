@@ -48,6 +48,25 @@ class HostTests(unittest.TestCase):
         self.assertEqual(self.client.thoughts()[0]["rating"], "useful")
         self.assertEqual(self.client.cancel(run["id"])["status"], "accepted")
 
+    def test_approval_and_revocation(self):
+        from causal import LearningEvaluator
+        self.runtime.start()
+        receipt=self.client.wait(self.client.start("cooldown","lesson")["id"],3)
+        key=receipt["proposal"]
+        with self.assertRaises(ServiceError):
+            self.client.mechanisms()
+        self.runtime.factory=LearningEvaluator
+        self.assertIn("mechanisms",self.client.capabilities()["features"])
+        args=(key,["cooldown"],"Space retries to avoid overload.")
+        with self.assertRaises(ServiceError):
+            self.client.approve_mechanism(*args)
+        self.client.feedback(key,"useful")
+        self.assertEqual(self.client.mechanisms(),[])
+        self.client.approve_mechanism(*args)
+        self.assertEqual(self.client.mechanisms()[0]["id"],key)
+        self.client.revoke_mechanism(key)
+        self.assertEqual(self.client.mechanisms(),[])
+
     def test_cancel_running(self):
         entered, released = threading.Event(), threading.Event()
         class Slow(Alternate):
